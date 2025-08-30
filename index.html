@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      console.log("\nTask 1");
+      {
+        const arr = [10, 20, 30];
+        const [x, , y, z = 100] = arr;
+        console.log({ x, y, z });
+      }
+
+      console.log("\nTask 2");
+      {
+        const obj = { a: 5 };
+        const { a: foo, b: bar = 20 } = obj;
+        console.log({ foo, bar });
+      }
+
+      console.log("\nTask 3");
+      {
+        let user = {
+          id: 42,
+          profile: {
+            name: "Omar",
+            contacts: [
+              { type: "email", value: "omar@mail.com" },
+              { type: "phone", value: "123456" },
+            ],
+          },
+        };
+
+        const {
+          profile: {
+            name,
+            contacts: [{ value: email }, { value: phone }],
+          },
+        } = user;
+        console.log({ name, email, phone });
+      }
+
+      console.log("\nTask 4");
+      {
+        const original = { n: 1 };
+        const alias = original;
+        alias.n = 2;
+        console.log("original.n after alias change:", original.n);
+      }
+
+      console.log("\nTask 5");
+      {
+        const src = { info: { nested: true, count: 1 } };
+        const shallowClone = Object.assign({}, src);
+        shallowClone.info.count = 99;
+        console.log("src.info.count:", src.info.count);
+        console.log("shallowClone.info.count:", shallowClone.info.count);
+      }
+
+      console.log("\nTask 6");
+      {
+        const src = { info: { nested: true, count: 1 } };
+        const deepClone = structuredClone(src);
+        deepClone.info.count = 77;
+        console.log("src.info.count:", src.info.count);
+        console.log("deepClone.info.count:", deepClone.info.count);
+      }
+
+      console.log("\nTask 7");
+      {
+        const arr = [undefined, 2, 3];
+        const [a = 10, b = 20, c = 30, d = 40] = arr;
+        console.log({ a, b, c, d });
+      }
+
+      console.log("\nTask 8");
+      {
+        const original = { a: 1, b: 2 };
+        const clone = { ...original };
+        clone.a = 42;
+        console.log("original:", original);
+        console.log("clone:", clone);
+      }
+
+      console.log("\nTask 9");
+      {
+        const objA = {};
+        const objB = objA;
+        const objC = {};
+        console.log("objA === objB:", objA === objB);
+        console.log("objA === objC:", objA === objC);
+      }
+
+      console.log("\nTask 10");
+      {
+        const original = { nested: { x: 1 } };
+        const clone = JSON.parse(JSON.stringify(original));
+        clone.nested.x = 500;
+        console.log("original.nested.x:", original.nested.x);
+        console.log("clone.nested.x:", clone.nested.x);
+      }
+
+      console.log("\nTask 11");
+      {
+        const node = { tag: "root" };
+        node.self = node;
+        const clone = structuredClone(node);
+        console.log("clone !== node:", clone !== node);
+        console.log("circular preserved:", clone.self === clone);
+      }
+
+      console.log("\nTask 12");
+      {
+        const cfg = { mode: "on" };
+        cfg.mode = "off";
+        console.log("after modify:", cfg.mode);
+        try {
+          cfg = {};
+        } catch (err) {
+          console.log("reassign error:", (err && err.message) || err);
+        }
+      }
+
+      console.log("\nTask 13");
+      {
+        const secretKey = Symbol("secret");
+        const obj = { visible: 1 };
+        obj[secretKey] = 12345;
+
+        console.log("symbol value:", obj[secretKey]);
+
+        console.log("Object.keys:", Object.keys(obj));
+        for (const k in obj) {
+          console.log("for...in key:", k);
+        }
+      }
+
+      console.log("\nTask 14");
+      {
+        const s1 = Symbol.for("shared");
+        const s2 = Symbol.for("shared");
+        console.log("global symbols equal:", s1 === s2);
+      }
+
+      console.log("\nTask 15");
+      {
+        const user = { profile: { address: { city: "Cairo" } } };
+        const city = user?.profile?.address?.city;
+        const zip = user?.profile?.address?.zip;
+        console.log({ city, zip });
+      }
+
+      console.log("\nTask 16");
+      {
+        const maybe = undefined;
+        const value = maybe ?? "default-value";
+        console.log({ value });
+      }
+
+      console.log("\nTask 17");
+      {
+        function* gen() {
+          yield 1;
+          yield 2;
+        }
+        const it = gen();
+        console.log(it.next());
+        console.log(it.next());
+        console.log(it.next());
+      }
+
+      console.log("\nTask 18");
+      {
+        function* gen() {
+          try {
+            yield "ready";
+          } catch (e) {
+            return `Caught: ${e && e.message ? e.message : e}`;
+          }
+        }
+        const it = gen();
+        console.log(it.next());
+        console.log(it.throw(new Error("Boom")));
+      }
+
+      console.log("\nTask 19");
+      {
+        function* gen() {
+          yield "A";
+          yield "B";
+          return "(natural end)";
+        }
+        const it = gen();
+        console.log(it.next());
+        console.log(it.return("Stopped early"));
+        console.log(it.next());
+      }
+    </script>
+  </body>
+</html>
